@@ -85,12 +85,12 @@ const APP_DATA = {
   },
   schedule: [
     { day:"Monday", type:"Rest", title:"Full Recovery & Mobility", action:"10-minute deep stretching/foam rolling for hamstrings, lats, and chest." },
-    { day:"Tuesday", type:"Cardio/Core", title:"Fasted Love-Handle Crusher", workout:"cardio", action:"Morning fasted Zone 2 cardio + core isolation block." },
+    { day:"Tuesday", type:"Workout", title:"Arms A (Stretch) + Delts + Boxing", workout:"cardio", action:"Arm day #1 — stretch-position curls & extensions first, boxing finisher." },
     { day:"Wednesday", type:"Rest", title:"Muscle Tissue Repair", action:"Full recovery. Focus on complete protein saturation and low stress." },
     { day:"Thursday", type:"Workout", title:"Upper Body: Heavy Push & Triceps", workout:"push", action:"Morning strength-hypertrophy hybrid." },
     { day:"Friday", type:"Workout", title:"Lower Body: Strength & Calves", workout:"lower", action:"Morning heavy compound leg tracking." },
-    { day:"Saturday", type:"Workout", title:"Hypertrophy Pull & Bicep Length", workout:"pull", action:"Back width & brachialis/bicep focus." },
-    { day:"Sunday", type:"Workout", title:"Shoulders & High-Volume Arm Pump", workout:"shoulders", action:"Fast 40-minute metabolic pump." }
+    { day:"Saturday", type:"Workout", title:"Pull: Back Width + Heavy Biceps", workout:"pull", action:"Back width, heavy curls & brachialis." },
+    { day:"Sunday", type:"Workout", title:"Delts + Arms B + Forearms", workout:"shoulders", action:"Side delts, pump-style arms, forearms, abs." }
   ],
   // Alternative layout for the new office (Mon/Tue/Thu) + WFH (Wed/Fri) days. Same exercise library, re-slotted.
   schedule_adapted: [
@@ -104,54 +104,58 @@ const APP_DATA = {
   ],
   workouts: {
     cardio: {
-      session_type: "Arm Pump, Core & Boxing", duration: 50, state: "Lift first → boxing to finish (bulk)",
+      session_type: "Arms A (Stretch Focus) + Delts + Boxing", duration: 55, state: "Arms first while fresh → boxing finisher",
       exercises: [
-        { name:"Incline DB Curls (Arm Priority)", superset_id:"Superset A1", sets:2, reps:"12 (drop set last)", target_weight:"12–14kg DBs", tempo:"3-1-X-1", rest_seconds:0, ui_tips:"PRIORITY #1 — do FIRST while fresh. On the final set drop ~30% and rep to failure.", video:"https://www.youtube.com/watch?v=HhHHBj3qTJ4" },
-        { name:"Overhead Rope Triceps Ext.", superset_id:"Superset A2", sets:2, reps:"12–15 (drop set last)", target_weight:"Moderate", tempo:"3-1-X-1", rest_seconds:60, ui_tips:"PRIORITY #1 — long-head stretch. Deep stretch behind the head, drop set to finish.", video:"https://www.youtube.com/watch?v=GzmlxvSFE7A" },
-        { name:"Cable Lateral Raises", superset_id:"Standalone", sets:3, reps:15, target_weight:"Light–Moderate", tempo:"2-0-X-1", rest_seconds:45, ui_tips:"Added for shoulder width / V-taper. Pinkies high, drive outward, no swinging.", video:"https://www.youtube.com/watch?v=4hTUCDUQaNA" },
-        { name:"Hanging Knee Raises", superset_id:null, sets:4, reps:15, tempo:"2-0-2-1", rest_seconds:45, ui_tips:"Flatten lower back, curl pelvis upward for lower abs.", video:"https://www.youtube.com/watch?v=G6a5267YpHM" },
-        { name:"Boxing HIIT (heavy bag)", superset_id:null, target_metrics:"20 min | hard rounds + recovery", tempo:"N/A", heart_rate_target:"interval spikes", ui_tips:"FINISHER — do it LAST so it doesn't fatigue your arm work. Conditioning + stress relief. Eat to cover it (bulking); keep ~20 min.", video:"https://www.youtube.com/results?search_query=heavy+bag+hiit+workout" }
+        { name:"Incline DB Curls", superset_id:"Superset A1", sets:3, reps:"8–12 (drop set last)", target_weight:"12–14kg DBs", tempo:"3-1-X-1", rest_seconds:0, ui_tips:"PRIORITY #1 — first, while fresh. 45° bench, arms hang behind you: the stretched position is where biceps grow most. Last set: drop ~30% and rep to failure.", video:"https://www.youtube.com/watch?v=HhHHBj3qTJ4" },
+        { name:"Overhead Cable Triceps Ext. (Rope)", superset_id:"Superset A2", sets:3, reps:"10–15 (drop set last)", target_weight:"Moderate", tempo:"3-1-X-1", rest_seconds:75, ui_tips:"The long head is ~half your triceps and grows best stretched overhead. Elbows by the ears, deep stretch, drop set to finish.", video:"https://www.youtube.com/watch?v=GzmlxvSFE7A" },
+        { name:"Bayesian Cable Curl", superset_id:"Superset B1", sets:3, reps:"10–15", target_weight:"Moderate", tempo:"2-1-X-1", rest_seconds:0, ui_tips:"Face away from a low cable, arm slightly behind your body — loads the biceps in the stretch, the opposite end to preachers.", video:"https://www.youtube.com/results?search_query=bayesian+cable+curl" },
+        { name:"Rope Pushdowns", superset_id:"Superset B2", sets:3, reps:"10–15 (+ partials last set)", target_weight:"Moderate–Heavy", tempo:"2-0-X-1", rest_seconds:60, ui_tips:"Elbows glued to ribs. Last set: 4–5 half-reps from the top (stretched) position.", video:"https://www.youtube.com/watch?v=d-ySLTHUgQA" },
+        { name:"Cable Lateral Raises", superset_id:"Standalone", sets:3, reps:"12–15", target_weight:"Light–Moderate", tempo:"2-0-X-1", rest_seconds:45, ui_tips:"Shoulder width = arms look bigger. Lead with the elbow, no swinging.", video:"https://www.youtube.com/watch?v=4hTUCDUQaNA" },
+        { name:"Hanging Knee Raises", superset_id:null, sets:3, reps:"12–15", tempo:"2-0-2-1", rest_seconds:45, ui_tips:"Curl the pelvis up for lower abs, no swing.", video:"https://www.youtube.com/watch?v=G6a5267YpHM" },
+        { name:"Boxing HIIT (heavy bag)", superset_id:null, target_metrics:"15–20 min | hard rounds + recovery", tempo:"N/A", heart_rate_target:"interval spikes", ui_tips:"FINISHER — always last so it doesn't steal from the arm work. Eat to cover it (bulk).", video:"https://www.youtube.com/results?search_query=heavy+bag+hiit+workout" }
       ]
     },
     push: {
-      session_type: "Upper Body Push & Tricep Specialization", duration: 50, state: "Post-Workout Fueling within 45 mins",
+      session_type: "Push: Bench Strength + Triceps Mass", duration: 60, state: "Long warm-up for shoulders & elbows",
       exercises: [
-        { name:"Flat Barbell Bench Press", superset_id:"Standalone", sets:4, reps:"6-8", target_weight:"70–75kg", tempo:"3-0-X-0", rest_seconds:120, ui_tips:"Pin shoulder blades back/down. 3s lower, no bounce.", video:"https://www.youtube.com/watch?v=4Y2ZdHCOXok" },
-        { name:"Incline Dumbbell Press (30°)", superset_id:"Superset 1A", sets:3, reps:"10-12", target_weight:"26–30kg DBs", tempo:"3-1-X-0", rest_seconds:0, ui_tips:"Elbows 45° — don't flare wide.", video:"https://www.youtube.com/watch?v=8iPEnn-ltC8" },
-        { name:"Overhead Cable Tricep Ext. (Rope)", superset_id:"Superset 1B", sets:3, reps:"12-15", target_weight:"Moderate", tempo:"3-1-X-1", rest_seconds:90, ui_tips:"Face away. Elbows locked by ears. Deep stretch.", video:"https://www.youtube.com/watch?v=GzmlxvSFE7A" },
-        { name:"OH Dumbbell Shoulder Press", superset_id:"Superset 2A", sets:3, reps:"8-10", target_weight:"22–24kg DBs", tempo:"2-0-X-0", rest_seconds:0, ui_tips:"Brace core. Natural arc, no clanking.", video:"https://www.youtube.com/watch?v=qEwKCR5JCog" },
-        { name:"Tricep Rope Pushdowns", superset_id:"Superset 2B", sets:3, reps:"12 (lengthened partials final)", target_weight:"Moderate-Heavy", tempo:"2-0-X-1", rest_seconds:90, ui_tips:"Elbows glued to ribs. On the last set add 4–5 half-reps from the stretched (top) position.", video:"https://www.youtube.com/watch?v=d-ySLTHUgQA" },
-        { name:"Cable Lateral Raises", superset_id:"Standalone", sets:3, reps:15, target_weight:"Light–Moderate", tempo:"2-0-X-1", rest_seconds:60, ui_tips:"Added for shoulder width. Lean slightly away from the cable, lead with the elbow.", video:"https://www.youtube.com/watch?v=4hTUCDUQaNA" }
+        { name:"Flat Barbell Bench Press", superset_id:"Standalone", sets:3, reps:"1 top set × 5–6, then 2 × 8 back-off", target_weight:"Top 82.5–85kg · back-off ~75kg", tempo:"2-1-X-0", rest_seconds:150, ui_tips:"Top set at ~85% of max, never a grind (BP + back). When the top set hits 6 clean reps, add 2.5 kg. Back-offs ~10% lighter. A 100 kg single comes from this, not from testing it.", video:"https://www.youtube.com/watch?v=4Y2ZdHCOXok" },
+        { name:"Incline Dumbbell Press (30°)", superset_id:"Standalone", sets:3, reps:"8–12", target_weight:"28–32kg DBs", tempo:"3-1-X-0", rest_seconds:90, ui_tips:"Upper chest fills the shirt. Elbows ~45°, deep stretch at the bottom.", video:"https://www.youtube.com/watch?v=8iPEnn-ltC8" },
+        { name:"Close-Grip Bench Press", superset_id:"Standalone", sets:3, reps:"8–10", target_weight:"~65–70kg", tempo:"2-0-X-0", rest_seconds:120, ui_tips:"Hands just inside shoulder width, elbows tucked. The heaviest triceps builder — and it carries over to your bench.", video:"https://www.youtube.com/results?search_query=close+grip+bench+press+form" },
+        { name:"Seated DB Shoulder Press", superset_id:"Superset 2A", sets:3, reps:"8–10", target_weight:"22–24kg DBs", tempo:"2-0-X-0", rest_seconds:0, ui_tips:"Back supported, natural arc, no clanking at the top.", video:"https://www.youtube.com/watch?v=qEwKCR5JCog" },
+        { name:"Cable Lateral Raises", superset_id:"Superset 2B", sets:3, reps:"12–15", target_weight:"Light–Moderate", tempo:"2-0-X-1", rest_seconds:60, ui_tips:"Lean slightly away from the cable, lead with the elbow.", video:"https://www.youtube.com/watch?v=4hTUCDUQaNA" },
+        { name:"Single-Arm Cross-Body Cable Extension", superset_id:"Standalone", sets:3, reps:"12–15/arm", target_weight:"Light–Moderate", tempo:"2-1-X-1", rest_seconds:45, ui_tips:"Cable at shoulder height, pull across the body to full lockout. Elbow-friendly triceps finisher — last set to failure.", video:"https://www.youtube.com/results?search_query=single+arm+cross+body+cable+tricep+extension" }
       ]
     },
     lower: {
-      session_type: "Lower Body Strength", duration: 45, state: "Fasted — Dynamic hip & ankle warm-up",
+      session_type: "Lower Body Strength", duration: 50, state: "Dynamic hip & ankle warm-up",
       exercises: [
-        { name:"Barbell Squat (Wk A) / Trap-Bar Deadlift (Wk B)", superset_id:"Standalone", sets:4, reps:5, target_weight:"Squat 80–85kg | Trap-bar ~100–115kg (sub-max)", tempo:"3-1-X-0", rest_seconds:180, ui_tips:"Cut phase = leave 2–3 reps in reserve, NO maxing. Trap-bar keeps load off the lower back — neutral spine, drive through heels. Save PRs for Phase 2.", video:"https://www.youtube.com/results?search_query=trap+bar+deadlift+technique" },
-        { name:"Romanian Deadlift (Wk A) / Seated Leg Curl (Wk B)", superset_id:"Standalone", sets:3, reps:"8-10", target_weight:"RDL 60–80kg | Curl moderate", tempo:"3-1-X-0", rest_seconds:90, ui_tips:"Hamstrings. On DEADLIFT weeks swap the RDL for a seated leg curl — the deadlift already hits the hinge, so curl instead of re-loading your lower back twice.", video:"https://www.youtube.com/watch?v=2SHsk9AzdjA" },
-        { name:"Weighted Walking Lunges", superset_id:"Standalone", sets:3, reps:"12 steps (6/leg)", target_weight:"16–20kg DBs/hand", tempo:"Controlled", rest_seconds:60, ui_tips:"Long strides. Lean forward slightly for glutes.", video:"https://www.youtube.com/watch?v=_DLIS8SySzs" },
-        { name:"DB Calf Raises (Step Edge)", superset_id:"Standalone", sets:4, reps:"15-20", target_weight:"24–30kg DB", tempo:"3-2-1-2", rest_seconds:60, ui_tips:"3s lower, 2s bottom stretch to kill Achilles bounce.", video:"https://www.youtube.com/watch?v=HvvqTpTongY" }
+        { name:"Barbell Squat (Wk A) / Trap-Bar Deadlift (Wk B)", superset_id:"Standalone", sets:4, reps:5, target_weight:"Squat 90–100kg | Trap-bar 120–140kg", tempo:"3-1-X-0", rest_seconds:180, ui_tips:"Bulk: add 2.5–5 kg when all 4×5 feel like 2 reps left. Straps on the trap-bar (saves grip + elbow). Lower-back history → never grind a rep.", video:"https://www.youtube.com/results?search_query=trap+bar+deadlift+technique" },
+        { name:"Romanian Deadlift (Wk A) / Seated Leg Curl (Wk B)", superset_id:"Standalone", sets:3, reps:"8–10", target_weight:"RDL 70–90kg | Curl moderate", tempo:"3-1-X-0", rest_seconds:90, ui_tips:"Hamstrings. On deadlift weeks curl instead of hinging twice. Straps on RDLs.", video:"https://www.youtube.com/watch?v=2SHsk9AzdjA" },
+        { name:"Weighted Walking Lunges", superset_id:"Standalone", sets:3, reps:"12 steps (6/leg)", target_weight:"18–22kg DBs/hand", tempo:"Controlled", rest_seconds:75, ui_tips:"Long strides, slight forward lean for glutes.", video:"https://www.youtube.com/watch?v=_DLIS8SySzs" },
+        { name:"DB Calf Raises (Step Edge)", superset_id:"Standalone", sets:4, reps:"12–20", target_weight:"24–30kg DB", tempo:"3-2-1-2", rest_seconds:60, ui_tips:"3s lower, 2s bottom stretch — no bounce.", video:"https://www.youtube.com/watch?v=HvvqTpTongY" }
       ]
     },
     pull: {
-      session_type: "Hypertrophy Pull & Bicep Specialization", duration: 50, state: "High weekend energy window",
+      session_type: "Pull: Back Width + Heavy Biceps", duration: 55, state: "Straps on heavy pulls",
       exercises: [
-        { name:"Weighted Pull-ups", superset_id:"Standalone", sets:4, reps:"5-6", target_weight:"BW + 5–10kg", tempo:"3-1-X-1", rest_seconds:120, ui_tips:"Dead hang start. Pull through elbows, 3s lower.", video:"https://www.youtube.com/watch?v=HuuyDNGrCI8" },
-        { name:"Single-Arm Dumbbell Row", superset_id:"Superset 4A", sets:3, reps:"8-10/arm", target_weight:"30–34kg DB", tempo:"3-0-X-1", rest_seconds:0, ui_tips:"Row toward hip crease, not chest.", video:"https://www.youtube.com/watch?v=dFzUjzfih7k" },
-        { name:"Incline Dumbbell Curls", superset_id:"Superset 4B", sets:3, reps:"10-12 (drop set final)", target_weight:"12–14kg DBs", tempo:"3-1-X-1", rest_seconds:90, ui_tips:"45° bench, arms hang behind torso. Drop ~30% and rep out on the last set — stretch-position overload.", video:"https://www.youtube.com/watch?v=HhHHBj3qTJ4" },
-        { name:"Seated Cable Row (Wide)", superset_id:"Superset 5A", sets:3, reps:12, target_weight:"Moderate", tempo:"3-0-X-1", rest_seconds:0, ui_tips:"Pull to sternum. Squeeze shoulder blades hard.", video:"https://www.youtube.com/watch?v=SYZxuSSQ-hk" },
-        { name:"Cross-Body Hammer Curls", superset_id:"Superset 5B", sets:3, reps:"12/arm", target_weight:"14–16kg DBs", tempo:"2-1-X-1", rest_seconds:90, ui_tips:"Curl across torso toward opposite shoulder for brachialis.", video:"https://www.youtube.com/watch?v=D7SCEDbbcTs" }
+        { name:"Weighted Pull-ups (neutral or overhand)", superset_id:"Standalone", sets:4, reps:"5–8", target_weight:"BW + 5–10kg", tempo:"3-1-X-1", rest_seconds:120, ui_tips:"Wide back = arms look bigger by contrast. Full hang, pull through the elbows, 3s lower.", video:"https://www.youtube.com/watch?v=HuuyDNGrCI8" },
+        { name:"Single-Arm Dumbbell Row", superset_id:"Standalone", sets:3, reps:"8–10/arm", target_weight:"32–36kg DB", tempo:"3-0-X-1", rest_seconds:90, ui_tips:"Row toward the hip crease. Straps are fine — grip is not the target.", video:"https://www.youtube.com/watch?v=dFzUjzfih7k" },
+        { name:"Seated Cable Row (Wide)", superset_id:"Standalone", sets:3, reps:"10–12", target_weight:"Moderate", tempo:"3-0-X-1", rest_seconds:75, ui_tips:"Pull to the sternum, squeeze the shoulder blades.", video:"https://www.youtube.com/watch?v=SYZxuSSQ-hk" },
+        { name:"Standing Curl (EZ-bar or DBs)", superset_id:"Superset 5A", sets:3, reps:"6–10", target_weight:"EZ 30–35kg or DBs 16–18kg", tempo:"2-0-X-1", rest_seconds:0, ui_tips:"The HEAVY biceps move of the week. Strict — no hip swing.", video:"https://www.youtube.com/results?search_query=ez+bar+curl+form" },
+        { name:"Cross-Body Hammer Curls", superset_id:"Superset 5B", sets:3, reps:"8–12/arm", target_weight:"20–24kg DBs", tempo:"2-1-X-1", rest_seconds:75, ui_tips:"Brachialis sits under the biceps and pushes it up — arm thickness from the side.", video:"https://www.youtube.com/watch?v=D7SCEDbbcTs" }
       ]
     },
     shoulders: {
-      session_type: "Shoulders & High-Volume Arm Pump", duration: 40, state: "Pure aesthetic — rapid pace",
+      session_type: "Delts + Arms B (Pump) + Forearms", duration: 50, state: "Fast pace — short rests",
       exercises: [
-        { name:"Dumbbell Lateral Raises", superset_id:"Superset 6A", sets:4, reps:15, target_weight:"8–10kg DBs", tempo:"2-0-X-1", rest_seconds:0, ui_tips:"Slight forward hinge. Drive outward, pinkies high.", video:"https://www.youtube.com/watch?v=4hTUCDUQaNA" },
-        { name:"Rear Delt Flyes (Bent Over)", superset_id:"Superset 6B", sets:4, reps:15, target_weight:"6–8kg DBs", tempo:"2-0-X-1", rest_seconds:60, ui_tips:"Back parallel to floor. Don't pinch shoulder blades.", video:"https://www.youtube.com/watch?v=Lec8GC1SiS8" },
-        { name:"EZ-Bar Skull Crushers", superset_id:"Finisher A", sets:3, reps:"12 (lengthened partials final)", target_weight:"Moderate", tempo:"3-1-X-0", rest_seconds:0, ui_tips:"Tilt arms back, lower past the skull for max long-head stretch. Add 4–5 half-reps from the bottom on the last set.", video:"https://www.youtube.com/watch?v=NIWKqcmpBug" },
-        { name:"Cable Straight-Bar Curls", superset_id:"Finisher B", sets:3, reps:"12-15", target_weight:"Moderate", tempo:"2-0-X-2", rest_seconds:45, ui_tips:"Elbows glued. 2s peak squeeze every rep.", video:"https://www.youtube.com/watch?v=d7friQusjF8" },
-        { name:"Weighted Cable Crunch", superset_id:"Core", sets:3, reps:"12-15", target_weight:"Progressive", tempo:"2-0-2-1", rest_seconds:45, ui_tips:"Abs are a muscle — load them to GROW thickness. Round the spine down, crunch ribs to hips.", video:"https://www.youtube.com/watch?v=2fbjs4xvDQM" },
-        { name:"Hanging Leg Raises", superset_id:"Core", sets:3, reps:"12-15", target_weight:"Bodyweight", tempo:"2-0-2-1", rest_seconds:45, ui_tips:"Lower abs. Curl the pelvis up, no swing. Add ankle weights as you progress.", video:"https://www.youtube.com/watch?v=Pr1ieGZ5atk" }
+        { name:"Dumbbell Lateral Raises", superset_id:"Superset 6A", sets:4, reps:"12–15", target_weight:"8–10kg DBs", tempo:"2-0-X-1", rest_seconds:0, ui_tips:"Slight forward hinge, drive outward, last set to failure.", video:"https://www.youtube.com/watch?v=4hTUCDUQaNA" },
+        { name:"Rear Delt Flyes (Bent Over)", superset_id:"Superset 6B", sets:3, reps:"15", target_weight:"6–8kg DBs", tempo:"2-0-X-1", rest_seconds:60, ui_tips:"Back flat, don't pinch the shoulder blades.", video:"https://www.youtube.com/watch?v=Lec8GC1SiS8" },
+        { name:"EZ-Bar Skull Crushers", superset_id:"Superset A", sets:3, reps:"8–12 (partials last set)", target_weight:"Moderate", tempo:"3-1-X-0", rest_seconds:0, ui_tips:"Lower behind the head for the long-head stretch. Add 4–5 half-reps from the bottom on the last set.", video:"https://www.youtube.com/watch?v=NIWKqcmpBug" },
+        { name:"Machine Preacher Curl", superset_id:"Superset B", sets:3, reps:"10–15 (partials last set)", target_weight:"Moderate", tempo:"3-1-X-1", rest_seconds:60, ui_tips:"Slow 3s lowering into the stretch, no bouncing out of the bottom. Half-reps from the bottom on the last set.", video:"https://www.youtube.com/results?search_query=machine+preacher+curl+form" },
+        { name:"Reverse-Grip EZ Curl", superset_id:"Forearms A", sets:2, reps:"12–15", target_weight:"Light–Moderate", tempo:"2-0-X-1", rest_seconds:0, ui_tips:"Palms down. Brachioradialis + forearms — long forearms look big with sleeves rolled up.", video:"https://www.youtube.com/results?search_query=reverse+grip+ez+bar+curl" },
+        { name:"DB Wrist Curls", superset_id:"Forearms B", sets:2, reps:"15–20", target_weight:"Light–Moderate", tempo:"2-1-X-1", rest_seconds:45, ui_tips:"Forearm on the thigh, palm up. Forearm size AND insurance for the inner-elbow tendon.", video:"https://www.youtube.com/results?search_query=dumbbell+wrist+curl" },
+        { name:"Weighted Cable Crunch", superset_id:"Core", sets:3, reps:"12-15", target_weight:"Progressive", tempo:"2-0-2-1", rest_seconds:45, ui_tips:"Load the abs to grow them. Round the spine down, ribs to hips.", video:"https://www.youtube.com/watch?v=2fbjs4xvDQM" },
+        { name:"Hanging Leg Raises", superset_id:"Core", sets:3, reps:"12-15", target_weight:"Bodyweight", tempo:"2-0-2-1", rest_seconds:45, ui_tips:"Curl the pelvis up, no swing. Ankle weights to progress.", video:"https://www.youtube.com/watch?v=Pr1ieGZ5atk" }
       ]
     }
   },
@@ -248,25 +252,98 @@ const APP_DATA = {
         { name:"Hanging Knee + Oblique Raises", tag:"Love handles", sets:3, reps:"15", tip:"Twist knees side-to-side for the obliques — the love-handle finisher." }
       ]
     }
-  ]
+  ],
+  // Why the program looks like this — tailored to Rayan (Dec 2026 review)
+  program_principles: [
+    { icon:"🎯", title:"Arms 4×/week, ~15 hard sets each", text:"Biceps ≈ 17 and triceps ≈ 15 direct sets a week, spread over Tue / Thu / Sat / Sun. Most of it in the <strong>stretched position</strong> (incline curls, Bayesian, preacher, overhead extensions, skull crushers) — that's where arms grow most." },
+    { icon:"🔁", title:"Double progression, logged in Hevy", text:"Hit the top of the rep range on every set → add the smallest jump (+1–2 kg DBs, +2.5 kg bar). Your only job each session: beat the 'Previous' column." },
+    { icon:"💥", title:"Effort where it pays", text:"Last set of arm & delt isolation <strong>to failure</strong>. Big lifts stop 1–2 reps short — no grinding (blood pressure, lower back)." },
+    { icon:"📏", title:"Built for 190 cm & long levers", text:"Long arms = more range per rep = more fatigue. So: fewer exercises done harder, 2–3 min rest on compounds, mostly dumbbells and cables that fit your levers. Long limbs need more mass to look big — patience is the plan." },
+    { icon:"🧓", title:"36 — recovery is the limiter", text:"2 full rest days, sessions ≤ 60 min, 5–10 min warm-up, straps on heavy pulls. <strong>Deload every 5th week</strong>: same moves, half the sets, ~10% lighter. Next: week of 15 Feb. Sleep 7–8 h does more than any supplement." },
+    { icon:"🍽️", title:"No surplus, no growth", text:"~2,900 kcal training / ~2,500 rest, protein 180–200 g. Scale +0.25–0.5 kg/week; flat for 2 weeks → +200 kcal. Waist stays &lt; 92–93." },
+    { icon:"📐", title:"Measure, don't guess", text:"First Monday of each month: flexed + relaxed arm, waist, morning weight, same-light photos. The mirror can't see 0.5 cm a month — the tape can." }
+  ],
+  // Temporary elbow mode — inner-elbow (flexor tendon) recovery after the 22 Nov 2026 bike fall
+  elbow: {
+    since: "22 Nov 2026",
+    window: "20 Dec 2026 → ~17 Jan 2027 (or until the exit checklist passes)",
+    status: "Day 27 (19 Dec): the outer side has healed. What's left is the <strong>inner elbow</strong>, where the forearm muscles that grip and curl the wrist attach — the slowest part. Hammer curls 24 kg, DB curls 18 kg and cable triceps feel fine; ~1/10 at full extension.",
+    rules: [
+      "<strong>Pain ≤ 3/10 during a set is OK</strong> — as long as the elbow is back to its usual feel the <strong>next morning</strong>.",
+      "Worse next morning → drop that exercise for a week, keep the rest.",
+      "Arm isolation: <strong>+1–2 kg per week max</strong> — the tendon adapts slower than the muscle.",
+      "<strong>Straps</strong> on every pull, row, deadlift and hang. Grip is what loads the injured tendon.",
+      "Warm up the elbow 5 min first (light pushdowns + light curls). No long grip marathons (painting, carrying heavy bags).",
+      "Sore after training → Voltaren <strong>gel</strong>, not ibuprofen tablets (blood pressure)."
+    ],
+    // Applied to every exercise in your week. status: ok | limit | swap
+    swaps: {
+      "Incline DB Curls": { status:"limit", to:"Keep at 10–12 kg, +1–2 kg/week", note:"Stretch position loads the elbow most — no drop sets until exit." },
+      "Overhead Cable Triceps Ext. (Rope)": { status:"limit", to:"Moderate weight, stop short of the deepest stretch if the inner elbow pulls", note:"Was fine at < 2/10 — keep it there." },
+      "Bayesian Cable Curl": { status:"swap", to:"Standard cable curl (arm at your side) 3 × 10–15", note:"Bayesian comes back in week 3." },
+      "Boxing HIIT (heavy bag)": { status:"swap", to:"Bike or rower intervals 15–20 min", note:"Week 3+: straight punches only (jab/cross) at 50–60% power. Hooks & uppercuts after exit." },
+      "Hanging Knee Raises": { status:"ok", note:"Felt fine. Ab slings / captain's chair if the hang ever pulls." },
+      "Hanging Leg Raises": { status:"ok", note:"Same as knee raises — ab slings if the hang pulls." },
+      "Flat Barbell Bench Press": { status:"limit", to:"Week 1 top set ~75–80 kg, build back 2.5 kg/week", note:"Normal grip. Don't slam the lockout." },
+      "Close-Grip Bench Press": { status:"swap", to:"Machine chest press 3 × 10–12", note:"Narrow grip stresses the inner elbow. Back after exit." },
+      "Single-Arm Cross-Body Cable Extension": { status:"ok", note:"Elbow-friendly — stays." },
+      "Barbell Squat (Wk A) / Trap-Bar Deadlift (Wk B)": { status:"limit", to:"Straps on the trap-bar", note:"Holding the squat bar was fine." },
+      "Romanian Deadlift (Wk A) / Seated Leg Curl (Wk B)": { status:"limit", to:"Straps on RDLs", note:"" },
+      "Weighted Walking Lunges": { status:"limit", to:"Straps, or goblet / Smith lunges if holding DBs bothers it", note:"" },
+      "Weighted Pull-ups (neutral or overhand)": { status:"swap", to:"Wk 1–2: neutral-grip lat pulldown with straps 4 × 8–10 · Wk 3: assisted neutral pull-ups · Wk 4: bodyweight neutral pull-ups, a few reps", note:"Weighted only after exit." },
+      "Single-Arm Dumbbell Row": { status:"limit", to:"Straps", note:"" },
+      "Seated Cable Row (Wide)": { status:"limit", to:"Straps", note:"" },
+      "Standing Curl (EZ-bar or DBs)": { status:"swap", to:"Standing DB curls 16–18 kg, strict", note:"Dumbbells let the wrist rotate — the fixed EZ angle stresses the inner elbow." },
+      "Cross-Body Hammer Curls": { status:"limit", to:"Hold 22–24 kg for a week, then +2 kg", note:"Your best-tolerated curl right now." },
+      "EZ-Bar Skull Crushers": { status:"swap", to:"Rope pushdowns 3 × 10–15", note:"Skull crushers hurt the inner elbow. Light test in week 4 if the checklist is close." },
+      "Machine Preacher Curl": { status:"limit", to:"Light only, stop before the arm is fully straight at the bottom — or cable curls", note:"Heavy preacher hurt. No partials from the bottom yet." },
+      "Reverse-Grip EZ Curl": { status:"swap", to:"Replaced by the rehab block below", note:"" },
+      "DB Wrist Curls": { status:"swap", to:"Replaced by the rehab block below (slow, lighter)", note:"" }
+    },
+    weeks: [
+      { label:"Week 1", dates:"20–26 Dec", focus:["Hold today's weights","Pulldowns with straps, no pull-ups","Rehab block 3×","Bike/rower instead of boxing"] },
+      { label:"Week 2", dates:"27 Dec – 2 Jan", focus:["Arm isolation +1–2 kg","Shadowboxing OK","Bench top set +2.5 kg"] },
+      { label:"Week 3", dates:"3–9 Jan", focus:["Assisted neutral pull-ups","Bayesian curls back","Bag: straight punches, 50–60% power"] },
+      { label:"Week 4", dates:"10–16 Jan", focus:["Bodyweight neutral pull-ups","Light skull crusher test","Run the exit checklist"] }
+    ],
+    rehab: [
+      { name:"Isometric wrist-flexion holds", dose:"5 × 30–45 s", how:"Forearm on your thigh, palm up, light DB (2–5 kg). Hold the wrist curled up. Calms a sore tendon — do these on painful days." },
+      { name:"Slow wrist curls (eccentric)", dose:"3 × 15", how:"Same position. Curl up, <strong>lower over 3–4 s</strong>. Add weight when 15 is easy." },
+      { name:"Forearm rotations", dose:"3 × 10 each way", how:"Hold a hammer or a DB by one end, slowly rotate palm-down ↔ palm-up." },
+      { name:"Gentle flexor stretch", dose:"2 × 30 s", how:"Arm straight, palm out, fingers back with the other hand. Mild stretch only." }
+    ],
+    rehab_when: "After every upper-body session (Tue, Thu, Sat, Sun) — 5 minutes. Keep everything ≤ 3/10. Keep doing it 2× a week for 2 weeks after exit: pain fades before the tendon is fully strong again.",
+    exit: [
+      "0/10 on incline curls 12–14 kg and on bodyweight pull-ups",
+      "Morning stiffness ≤ 1 minute, 4–5 days in a row",
+      "Pain-free resisted wrist curl + palm-down rotation (your own clinical test)",
+      "Then: back to the main program, weighted pull-ups, close-grip bench, skull crushers, full boxing (hooks last)"
+    ],
+    redflags: [
+      "Not clearly better by ~17 Jan (week 8) → doctor + <strong>ultrasound</strong>",
+      "Losing full extension, swelling, or the elbow feels loose / gives way → see a doctor now",
+      "Tingling or numbness in the ring + little fingers → see a doctor now"
+    ]
+  }
 };
 </script>
 
 <!-- HEADER -->
 <header class="sticky top-0 z-50 backdrop-blur-xl bg-dark-900/80 border-b border-white/5">
-  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
     <div class="flex items-center gap-3">
       <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent to-teal flex items-center justify-center text-white font-black text-sm">EL</div>
       <div>
         <h1 class="text-sm font-bold text-white tracking-tight">Elite Long-Limb Program</h1>
-        <p class="text-[10px] text-gray-500 font-medium">v1.0 — 190cm · 90kg · Ecto-Meso</p>
+        <p class="text-[10px] text-gray-500 font-medium">v2.0 (Dec 2026) — 190cm · 36 · lean bulk</p>
       </div>
     </div>
-    <div class="flex gap-1">
-      <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn active text-xs font-semibold px-4 py-2 rounded-full">📅 Program</button>
-      <button onclick="switchTab('park')" id="tab-park" class="tab-btn text-xs font-semibold px-4 py-2 rounded-full text-gray-400 hover:text-white">🌳 Park</button>
-      <button onclick="switchTab('nutrition')" id="tab-nutrition" class="tab-btn text-xs font-semibold px-4 py-2 rounded-full text-gray-400 hover:text-white">Nutrition</button>
-      <button onclick="switchTab('milestones')" id="tab-milestones" class="tab-btn text-xs font-semibold px-4 py-2 rounded-full text-gray-400 hover:text-white">Milestones</button>
+    <div class="flex gap-1 overflow-x-auto max-w-full">
+      <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn active text-xs font-semibold px-3 sm:px-4 py-2 rounded-full whitespace-nowrap">📅 Program</button>
+      <button onclick="switchTab('elbow')" id="tab-elbow" class="tab-btn text-xs font-semibold px-3 sm:px-4 py-2 rounded-full whitespace-nowrap text-gray-400 hover:text-white">🩹 Elbow</button>
+      <button onclick="switchTab('park')" id="tab-park" class="tab-btn text-xs font-semibold px-3 sm:px-4 py-2 rounded-full whitespace-nowrap text-gray-400 hover:text-white">🌳 Park</button>
+      <button onclick="switchTab('nutrition')" id="tab-nutrition" class="tab-btn text-xs font-semibold px-3 sm:px-4 py-2 rounded-full whitespace-nowrap text-gray-400 hover:text-white">Nutrition</button>
+      <button onclick="switchTab('milestones')" id="tab-milestones" class="tab-btn text-xs font-semibold px-3 sm:px-4 py-2 rounded-full whitespace-nowrap text-gray-400 hover:text-white">Milestones</button>
     </div>
   </div>
 </header>
@@ -281,6 +358,17 @@ const APP_DATA = {
       <span class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-rose/10 text-rose border border-rose/20">🔥 Kill love handles · #2</span>
       <span class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-teal/10 text-teal border border-teal/20">⚡ Athletic dense aesthetic</span>
     </div>
+
+    <!-- Elbow mode banner -->
+    <button onclick="switchTab('elbow')" class="w-full text-left rounded-xl bg-rose/10 border border-rose/30 px-3.5 py-2.5 mb-5 text-[11px] text-gray-300 leading-snug hover:bg-rose/15 transition-colors">
+      🩹 <strong class="text-rose">Elbow mode active until ~17 Jan.</strong> This is the full program — until the elbow passes its checklist, follow the substitutions in the <strong class="text-white">Elbow tab →</strong>
+    </button>
+
+    <!-- Why this program -->
+    <details class="rounded-xl bg-dark-800 border border-accent/20 mb-5 group">
+      <summary class="cursor-pointer select-none px-3.5 py-2.5 text-[11px] font-semibold text-accent-light">🧠 Why the program looks like this (built for you) <span class="text-gray-500 font-normal">— tap to open</span></summary>
+      <div class="grid sm:grid-cols-2 gap-2 px-3.5 pb-3.5" id="principles-grid"></div>
+    </details>
 
     <!-- Program Switcher -->
     <div class="flex items-center gap-2 mb-5 flex-wrap">
@@ -298,6 +386,39 @@ const APP_DATA = {
 
     <!-- Workout Detail Panel -->
     <div id="workout-detail" class="hidden slide-down"></div>
+  </section>
+
+  <!-- ===== ELBOW TAB ===== -->
+  <section id="section-elbow" class="hidden">
+    <h2 class="text-lg font-bold text-white mb-1">🩹 Elbow Mode</h2>
+    <p class="text-xs text-gray-500 mb-4" id="elbow-sub"></p>
+    <div class="rounded-xl bg-dark-800 border border-rose/25 p-3.5 mb-5 text-[12px] text-gray-300 leading-relaxed" id="elbow-status"></div>
+
+    <h3 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">The rules</h3>
+    <ul class="rounded-xl bg-dark-700 p-4 mb-6 space-y-1.5 text-[12px] text-gray-300" id="elbow-rules"></ul>
+
+    <h3 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Your week in elbow mode</h3>
+    <p class="text-[11px] text-gray-500 mb-3">Every exercise of the program, checked: <span class="text-teal font-semibold">✓ as planned</span> · <span class="text-amber font-semibold">⚠ limit</span> · <span class="text-rose font-semibold">🔁 swap</span></p>
+    <div class="grid gap-4 mb-7" id="elbow-sessions"></div>
+
+    <h3 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">4-week return plan</h3>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-7" id="elbow-weeks"></div>
+
+    <h3 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">After your session — rehab block (5 min)</h3>
+    <p class="text-[11px] text-gray-500 mb-3" id="elbow-rehab-when"></p>
+    <div class="grid sm:grid-cols-2 gap-3 mb-7" id="elbow-rehab"></div>
+
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div class="card-glow rounded-2xl bg-dark-700 p-5">
+        <h3 class="text-sm font-bold text-teal mb-2">✅ Exit checklist</h3>
+        <ul class="space-y-1.5 text-[12px] text-gray-300" id="elbow-exit"></ul>
+      </div>
+      <div class="card-glow rounded-2xl bg-dark-700 p-5">
+        <h3 class="text-sm font-bold text-rose mb-2">🚩 See a doctor if…</h3>
+        <ul class="space-y-1.5 text-[12px] text-gray-300" id="elbow-flags"></ul>
+      </div>
+    </div>
+    <p class="text-[10px] text-gray-600 mt-4">Park sessions are paused in elbow mode (pull-ups, chin-ups and dips load the inner elbow) — do the gym versions.</p>
   </section>
 
   <!-- ===== PARK TAB ===== -->
@@ -327,7 +448,7 @@ const APP_DATA = {
 
     <div class="rounded-xl bg-dark-800 border border-teal/20 p-3.5 mt-5 text-[11px] text-gray-400 leading-relaxed">
       <strong class="text-teal">🩺 LDL, liver &amp; blood-pressure levers</strong> (companion to the blood recheck + doctor, not a replacement):
-      <span class="block mt-1.5">• <strong class="text-white">Soluble fibre daily</strong> (oats + lentils; optional psyllium ~10g) → lowers LDL &nbsp;•&nbsp; <strong class="text-white">25g nuts</strong> &nbsp;•&nbsp; <strong class="text-white">sardines 2–3×/wk</strong>; other days <strong class="text-white">omega-3 3 caps</strong> with a meal (Nutripure Epax) → BP, heart</span>
+      <span class="block mt-1.5">• <strong class="text-white">Soluble fibre daily</strong> (oats + lentils; optional psyllium ~10g) → lowers LDL &nbsp;•&nbsp; <strong class="text-white">25g nuts</strong> &nbsp;•&nbsp; <strong class="text-white">sardines 2–3×/wk</strong>; <strong class="text-white">omega-3 2 caps every day</strong> with a meal (Nutripure Epax) → BP, heart</span>
       <span class="block">• <strong class="text-white">BP:</strong> no added salt, go easy on processed/salty food &nbsp;•&nbsp; cut down nicotine &nbsp;•&nbsp; Ritalin only when needed &nbsp;•&nbsp; no grinding max lifts / breath-holding</span>
       <span class="block">• <strong class="text-white">Cut saturated fat</strong>: red meat ≤2×/wk, lean cuts only; fewer eggs → LDL &nbsp;•&nbsp; <strong class="text-white">minimize added sugar</strong> (granola only if &lt;5g/serving) → liver</span>
       <span class="block">• <strong class="text-white">2–3 coffees</strong> (liver-protective) &nbsp;•&nbsp; <strong class="text-white">no iron supplements</strong>, easy on vit-C with red-meat meals → ferritin &nbsp;•&nbsp; no alcohol</span>
@@ -384,12 +505,13 @@ function setProgram(p) {
 // ====== TAB SWITCHING ======
 function switchTab(tab) {
   currentTab = tab;
-  ['dashboard','park','nutrition','milestones'].forEach(t => {
+  ['dashboard','elbow','park','nutrition','milestones'].forEach(t => {
     document.getElementById('section-'+t).classList.toggle('hidden', t !== tab);
     const btn = document.getElementById('tab-'+t);
     btn.classList.toggle('active', t === tab);
     btn.classList.toggle('text-gray-400', t !== tab);
   });
+  if (tab === 'elbow') renderElbow();
   if (tab === 'park') renderPark();
   if (tab === 'nutrition') renderNutrition();
   if (tab === 'milestones') renderMilestones();
@@ -721,8 +843,82 @@ function renderPark() {
   });
 }
 
+// ====== PRINCIPLES ======
+function renderPrinciples() {
+  const grid = document.getElementById('principles-grid');
+  if (!grid) return;
+  grid.innerHTML = APP_DATA.program_principles.map(p => `
+    <div class="rounded-lg bg-dark-700 p-3">
+      <p class="text-[12px] font-semibold text-white mb-1">${p.icon} ${p.title}</p>
+      <p class="text-[11px] text-gray-400 leading-relaxed">${p.text}</p>
+    </div>`).join('');
+}
+
+// ====== ELBOW MODE ======
+function renderElbow() {
+  const e = APP_DATA.elbow;
+  document.getElementById('elbow-sub').innerHTML = `Since the fall on <span class="text-white font-semibold">${e.since}</span> · Window: <span class="text-rose font-semibold">${e.window}</span>`;
+  document.getElementById('elbow-status').innerHTML = `<strong class="text-rose">Where you are:</strong> ${e.status}`;
+  const li = (t, dot) => `<li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full ${dot} shrink-0"></span><span>${t}</span></li>`;
+  document.getElementById('elbow-rules').innerHTML = e.rules.map(r => li(r, 'bg-rose')).join('');
+
+  const st = {
+    ok:    { label:'✓', cls:'text-teal', stripe:'border-l-teal' },
+    limit: { label:'⚠', cls:'text-amber', stripe:'border-l-amber' },
+    swap:  { label:'🔁', cls:'text-rose', stripe:'border-l-rose' }
+  };
+  const sessions = APP_DATA.schedule.filter(d => d.workout);
+  document.getElementById('elbow-sessions').innerHTML = sessions.map(d => {
+    const w = APP_DATA.workouts[d.workout];
+    const rows = w.exercises.map(ex => {
+      const s = e.swaps[ex.name] || { status:'ok', note:'' };
+      const c = st[s.status];
+      const plan = ex.sets ? `${ex.sets} × ${ex.reps}` : (ex.target_metrics || '');
+      const main = s.status === 'swap'
+        ? `<span class="line-through text-gray-600">${ex.name}</span> <span class="text-rose">→</span> <span class="text-white font-semibold">${s.to}</span>`
+        : `<span class="text-white font-semibold">${ex.name}</span> <span class="text-gray-500">· ${plan}</span>${s.to ? ` <span class="text-amber">— ${s.to}</span>` : ''}`;
+      return `
+        <div class="rounded-lg bg-dark-800 px-3 py-2 border-l-[3px] ${c.stripe}">
+          <p class="text-[12px] leading-snug"><span class="${c.cls} font-bold mr-1">${c.label}</span>${main}</p>
+          ${s.note ? `<p class="text-[10px] text-gray-500 mt-0.5 leading-snug">${s.note}</p>` : ''}
+        </div>`;
+    }).join('');
+    const upper = d.workout !== 'lower';
+    return `
+      <div class="card-glow rounded-2xl bg-dark-700 p-4">
+        <div class="flex flex-wrap items-baseline gap-2 mb-2">
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-accent/20 text-accent-light uppercase">${d.day.slice(0,3)}</span>
+          <h4 class="text-sm font-bold text-white">${w.session_type}</h4>
+        </div>
+        <div class="space-y-1.5">${rows}</div>
+        ${upper ? `<p class="text-[11px] text-teal font-semibold mt-2.5">＋ Finish with the 5-min rehab block ↓</p>` : ''}
+      </div>`;
+  }).join('');
+
+  document.getElementById('elbow-weeks').innerHTML = e.weeks.map(wk => `
+    <div class="card-glow rounded-xl bg-dark-700 p-4">
+      <p class="text-[10px] font-bold text-rose uppercase tracking-wider">${wk.label}</p>
+      <p class="text-[11px] text-gray-500 mb-2">${wk.dates}</p>
+      <ul class="space-y-1 text-[11px] text-gray-300">${wk.focus.map(f => li(f, 'bg-accent')).join('')}</ul>
+    </div>`).join('');
+
+  document.getElementById('elbow-rehab-when').innerHTML = e.rehab_when;
+  document.getElementById('elbow-rehab').innerHTML = e.rehab.map((r, i) => `
+    <div class="rounded-xl bg-dark-800 p-3.5 standalone-stripe">
+      <div class="flex items-center flex-wrap gap-2">
+        <h4 class="text-sm font-semibold text-white">${i+1}. ${r.name}</h4>
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal/15 text-teal">${r.dose}</span>
+      </div>
+      <p class="text-[11px] text-gray-400 mt-1.5 leading-relaxed">${r.how}</p>
+    </div>`).join('');
+
+  document.getElementById('elbow-exit').innerHTML = e.exit.map(x => li(x, 'bg-teal')).join('');
+  document.getElementById('elbow-flags').innerHTML = e.redflags.map(x => li(x, 'bg-rose')).join('');
+}
+
 // ====== INIT ======
 document.getElementById('prog-hint').textContent = 'Your original weekly layout';
+renderPrinciples();
 renderCalendar();
 </script>
 </body>
