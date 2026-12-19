@@ -109,7 +109,7 @@ const APP_DATA = {
       session_type: "Arms A (Stretch Focus) + Delts + Boxing", duration: 55, state: "Arms first while fresh → boxing finisher",
       exercises: [
         { name:"Incline DB Curls", superset_id:"Superset A1", sets:3, reps:"8–12 (drop set last)", target_weight:"12–14kg DBs", tempo:"3-1-X-1", rest_seconds:0, ui_tips:"PRIORITY #1 — first, while fresh. 45° bench, arms hang behind you: the stretched position is where biceps grow most. Last set: drop ~30% and rep to failure.", video:"https://www.youtube.com/watch?v=HhHHBj3qTJ4" },
-        { name:"Overhead Cable Triceps Ext. (Rope)", superset_id:"Superset A2", sets:3, reps:"10–15 (drop set last)", target_weight:"Moderate", tempo:"3-1-X-1", rest_seconds:75, ui_tips:"The long head is ~half your triceps and grows best stretched overhead. Elbows by the ears, deep stretch, drop set to finish.", video:"https://www.youtube.com/watch?v=GzmlxvSFE7A" },
+        { name:"Overhead Cable Triceps Ext. (Rope)", superset_id:"Superset A2", sets:3, reps:"10–15 (drop set last)", target_weight:"Moderate", tempo:"3-1-X-1", rest_seconds:75, ui_tips:"The long head is the largest part of your triceps (~40%) and grows best stretched overhead. Elbows by the ears, deep stretch, drop set to finish.", video:"https://www.youtube.com/watch?v=GzmlxvSFE7A" },
         { name:"Bayesian Cable Curl", superset_id:"Superset B1", sets:3, reps:"10–15", target_weight:"Moderate", tempo:"2-1-X-1", rest_seconds:0, ui_tips:"Face away from a low cable, arm slightly behind your body — loads the biceps in the stretch, the opposite end to preachers.", video:"https://www.youtube.com/results?search_query=bayesian+cable+curl" },
         { name:"Rope Pushdowns", superset_id:"Superset B2", sets:3, reps:"10–15 (+ partials last set)", target_weight:"Moderate–Heavy", tempo:"2-0-X-1", rest_seconds:60, ui_tips:"Elbows glued to ribs. Last set: 4–5 half-reps from the top (stretched) position.", video:"https://www.youtube.com/watch?v=d-ySLTHUgQA" },
         { name:"Cable Lateral Raises", superset_id:"Standalone", sets:3, reps:"12–15", target_weight:"Light–Moderate", tempo:"2-0-X-1", rest_seconds:45, ui_tips:"Shoulder width = arms look bigger. Lead with the elbow, no swinging.", video:"https://www.youtube.com/watch?v=4hTUCDUQaNA" },
@@ -261,65 +261,92 @@ const APP_DATA = {
     { icon:"🔁", title:"Double progression, logged in Hevy", text:"Hit the top of the rep range on every set → add the smallest jump (+1–2 kg DBs, +2.5 kg bar). Your only job each session: beat the 'Previous' column." },
     { icon:"💥", title:"Effort where it pays", text:"Last set of arm & delt isolation <strong>to failure</strong>. Big lifts stop 1–2 reps short — no grinding (blood pressure, lower back)." },
     { icon:"📏", title:"Built for 190 cm & long levers", text:"Long arms = more range per rep = more fatigue. So: fewer exercises done harder, 2–3 min rest on compounds, mostly dumbbells and cables that fit your levers. Long limbs need more mass to look big — patience is the plan." },
-    { icon:"🧓", title:"36 — recovery is the limiter", text:"2 full rest days, sessions ≤ 60 min, 5–10 min warm-up, straps on heavy pulls. <strong>Deload every 5th week</strong>: same moves, half the sets, ~10% lighter. Next: week of 15 Feb. Sleep 7–8 h does more than any supplement." },
+    { icon:"😴", title:"Recovery: sleep, stress & joints are your limiters", text:"2 full rest days, sessions ≤ 60 min, 5–10 min warm-up, straps on heavy pulls. <strong>Deload every 5th week</strong>: same moves, half the sets, ~10% lighter. Next: week of 15 Feb. Sleep 7–8 h does more than any supplement." },
     { icon:"🍽️", title:"No surplus, no growth", text:"~2,900 kcal training / ~2,500 rest, protein 180–200 g. Scale +0.25–0.5 kg/week; flat for 2 weeks → +200 kcal. Waist stays &lt; 92–93." },
     { icon:"📐", title:"Measure, don't guess", text:"First Monday of each month: flexed + relaxed arm, waist, morning weight, same-light photos. The mirror can't see 0.5 cm a month — the tape can." }
   ],
-  // Temporary elbow mode — inner-elbow (flexor tendon) recovery after the 22 Nov 2026 bike fall
+  // Temporary elbow mode — inner-elbow (flexor tendon) recovery after the 22 Nov 2026 bike fall.
+  // Swaps are keyed by the EXACT exercise name in `workouts`. A rule is { status: ok|limit|swap, ex?, weights?, reps?, tip?, note?, drop? }
+  // or { byWeek: { 1: rule, 3: rule, ... } } (the latest week ≤ the selected week applies).
   elbow: {
-    since: "22 Nov 2026",
-    window: "20 Dec 2026 → ~17 Jan 2027 (or until the exit checklist passes)",
-    status: "Day 27 (19 Dec): the outer side has healed. What's left is the <strong>inner elbow</strong>, where the forearm muscles that grip and curl the wrist attach — the slowest part. Hammer curls 24 kg, DB curls 18 kg and cable triceps feel fine; ~1/10 at full extension.",
+    since: "2026-11-22",
+    start: "2026-12-20",
+    end: "2027-01-17",
+    status: "The outer side has healed. What's left is the <strong>inner elbow</strong>, where the muscles that grip and curl the wrist attach: the slowest part to heal. On 19 Dec, hammer curls 24 kg, DB curls 18 kg and cable triceps all felt fine, with ~1/10 at full extension.",
     rules: [
-      "<strong>Pain ≤ 3/10 during a set is OK</strong> — as long as the elbow is back to its usual feel the <strong>next morning</strong>.",
-      "Worse next morning → drop that exercise for a week, keep the rest.",
-      "Arm isolation: <strong>+1–2 kg per week max</strong> — the tendon adapts slower than the muscle.",
-      "<strong>Straps</strong> on every pull, row, deadlift and hang. Grip is what loads the injured tendon.",
-      "Warm up the elbow 5 min first (light pushdowns + light curls). No long grip marathons (painting, carrying heavy bags).",
-      "Sore after training → Voltaren <strong>gel</strong>, not ibuprofen tablets (blood pressure)."
+      { icon:"🎚️", title:"≤ 3/10 during a set", text:"Mild discomfort is fine — sharp or rising pain is not." },
+      { icon:"🌅", title:"Judge it next morning", text:"Back to its usual feel = OK. Worse = drop that exercise for a week." },
+      { icon:"📈", title:"+1–2 kg a week max", text:"On arm isolation. The tendon adapts slower than the muscle." },
+      { icon:"🪢", title:"Straps on every pull", text:"Rows, pulldowns, deadlifts, hangs. Grip is what loads the injured tendon." },
+      { icon:"🔥", title:"Warm up first", text:"5 min light pushdowns + curls. Avoid long grip marathons (painting, heavy bags)." },
+      { icon:"💊", title:"Gel, not pills", text:"Sore after training → Voltaren gel. No ibuprofen tablets (blood pressure)." }
     ],
-    // Applied to every exercise in your week. status: ok | limit | swap
-    swaps: {
-      "Incline DB Curls": { status:"limit", to:"Keep at 10–12 kg, +1–2 kg/week", note:"Stretch position loads the elbow most — no drop sets until exit." },
-      "Overhead Cable Triceps Ext. (Rope)": { status:"limit", to:"Moderate weight, stop short of the deepest stretch if the inner elbow pulls", note:"Was fine at < 2/10 — keep it there." },
-      "Bayesian Cable Curl": { status:"swap", to:"Standard cable curl (arm at your side) 3 × 10–15", note:"Bayesian comes back in week 3." },
-      "Boxing HIIT (heavy bag)": { status:"swap", to:"Bike or rower intervals 15–20 min", note:"Week 3+: straight punches only (jab/cross) at 50–60% power. Hooks & uppercuts after exit." },
-      "Hanging Knee Raises": { status:"ok", note:"Felt fine. Ab slings / captain's chair if the hang ever pulls." },
-      "Hanging Leg Raises": { status:"ok", note:"Same as knee raises — ab slings if the hang pulls." },
-      "Flat Barbell Bench Press": { status:"limit", to:"Week 1 top set ~75–80 kg, build back 2.5 kg/week", note:"Normal grip. Don't slam the lockout." },
-      "Close-Grip Bench Press": { status:"swap", to:"Machine chest press 3 × 10–12", note:"Narrow grip stresses the inner elbow. Back after exit." },
-      "Single-Arm Cross-Body Cable Extension": { status:"ok", note:"Elbow-friendly — stays." },
-      "Barbell Squat (Wk A) / Trap-Bar Deadlift (Wk B)": { status:"limit", to:"Straps on the trap-bar", note:"Holding the squat bar was fine." },
-      "Romanian Deadlift (Wk A) / Seated Leg Curl (Wk B)": { status:"limit", to:"Straps on RDLs", note:"" },
-      "Weighted Walking Lunges": { status:"limit", to:"Straps, or goblet / Smith lunges if holding DBs bothers it", note:"" },
-      "Weighted Pull-ups (neutral or overhand)": { status:"swap", to:"Wk 1–2: neutral-grip lat pulldown with straps 4 × 8–10 · Wk 3: assisted neutral pull-ups · Wk 4: bodyweight neutral pull-ups, a few reps", note:"Weighted only after exit." },
-      "Single-Arm Dumbbell Row": { status:"limit", to:"Straps", note:"" },
-      "Seated Cable Row (Wide)": { status:"limit", to:"Straps", note:"" },
-      "Standing Curl (EZ-bar or DBs)": { status:"swap", to:"Standing DB curls 16–18 kg, strict", note:"Dumbbells let the wrist rotate — the fixed EZ angle stresses the inner elbow." },
-      "Cross-Body Hammer Curls": { status:"limit", to:"Hold 22–24 kg for a week, then +2 kg", note:"Your best-tolerated curl right now." },
-      "EZ-Bar Skull Crushers": { status:"swap", to:"Rope pushdowns 3 × 10–15", note:"Skull crushers hurt the inner elbow. Light test in week 4 if the checklist is close." },
-      "Machine Preacher Curl": { status:"limit", to:"Light only, stop before the arm is fully straight at the bottom — or cable curls", note:"Heavy preacher hurt. No partials from the bottom yet." },
-      "Reverse-Grip EZ Curl": { status:"swap", to:"Replaced by the rehab block below", note:"" },
-      "DB Wrist Curls": { status:"swap", to:"Replaced by the rehab block below (slow, lighter)", note:"" }
-    },
     weeks: [
-      { label:"Week 1", dates:"20–26 Dec", focus:["Hold today's weights","Pulldowns with straps, no pull-ups","Rehab block 3×","Bike/rower instead of boxing"] },
-      { label:"Week 2", dates:"27 Dec – 2 Jan", focus:["Arm isolation +1–2 kg","Shadowboxing OK","Bench top set +2.5 kg"] },
-      { label:"Week 3", dates:"3–9 Jan", focus:["Assisted neutral pull-ups","Bayesian curls back","Bag: straight punches, 50–60% power"] },
-      { label:"Week 4", dates:"10–16 Jan", focus:["Bodyweight neutral pull-ups","Light skull crusher test","Run the exit checklist"] }
+      { label:"Week 1", dates:"20–26 Dec", focus:["Hold your current weights","Pulldowns with straps — no pull-ups","Bike/rower instead of the bag","Rehab block after every upper session"] },
+      { label:"Week 2", dates:"27 Dec – 2 Jan", focus:["Arm isolation +1–2 kg","Bench top set ~80 kg","Shadowboxing at home is OK"] },
+      { label:"Week 3", dates:"3–9 Jan", focus:["Assisted neutral-grip pull-ups","Bayesian curls back (light)","Bag: jab & cross only, 50–60% power"] },
+      { label:"Week 4", dates:"10–16 Jan", focus:["Bodyweight neutral-grip pull-ups","Light skull crusher test","Run the exit checklist on 17 Jan"] }
     ],
+    day_tips: {
+      monday: "Rest day. If the elbow wakes up stiff, do the isometric holds only (below) — they calm the tendon. Light everyday movement beats keeping it still.",
+      tuesday: "Arms day = the most elbow-sensitive session. Warm-up first, then curls. If incline curls pass 3/10, finish with cable curls instead. Bag work comes back in week 3.",
+      wednesday: "Rest day. Optional isometric holds if it feels stiff. Keep grip-heavy chores short.",
+      thursday: "Normal-grip bench, smooth lockout — don't slam it. Machine chest press replaces close-grip. Cross-body cable extensions are your safe triceps finisher.",
+      friday: "Legs are free. Only rule: straps on anything you hold heavy (trap-bar, RDL, lunges).",
+      saturday: "Hardest day for the elbow (pulling + grip). Straps on everything. Pull-ups follow the week plan — stop 2 reps before it pulls.",
+      sunday: "Skull crushers stay out — pushdowns do the job. Preacher light, never fully straight at the bottom. The rehab block replaces the forearm superset."
+    },
+    warmup: { name:"Elbow Warm-up", superset_id:null, sets:2, reps:"15 light pushdowns + 15 light cable curls", target_weight:"Very light", tempo:"Controlled", rest_seconds:30, ui_tips:"Plus 10 wrist circles each way. Gets blood into the tendon — you've noticed the elbow always feels better once warm.", video:"https://www.youtube.com/results?search_query=elbow+warm+up+before+lifting" },
+    rehab_when: "5 minutes after every upper-body session (Tue, Thu, Sat, Sun). Everything ≤ 3/10. Keep doing it 2× a week for 2 weeks after you exit — pain fades before the tendon is fully strong.",
     rehab: [
-      { name:"Isometric wrist-flexion holds", dose:"5 × 30–45 s", how:"Forearm on your thigh, palm up, light DB (2–5 kg). Hold the wrist curled up. Calms a sore tendon — do these on painful days." },
-      { name:"Slow wrist curls (eccentric)", dose:"3 × 15", how:"Same position. Curl up, <strong>lower over 3–4 s</strong>. Add weight when 15 is easy." },
-      { name:"Forearm rotations", dose:"3 × 10 each way", how:"Hold a hammer or a DB by one end, slowly rotate palm-down ↔ palm-up." },
-      { name:"Gentle flexor stretch", dose:"2 × 30 s", how:"Arm straight, palm out, fingers back with the other hand. Mild stretch only." }
+      { name:"Isometric Wrist-Flexion Hold", superset_id:null, sets:5, reps:"30–45 s hold", target_weight:"2–5kg DB", tempo:"N/A", rest_seconds:30, ui_tips:"Forearm on your thigh, palm up, wrist curled up against the weight — hold still. Holds calm a sore tendon; do them even on painful days.", video:"https://www.youtube.com/results?search_query=isometric+wrist+flexion+golfers+elbow" },
+      { name:"Slow Eccentric Wrist Curls", superset_id:null, sets:3, reps:15, target_weight:"2–5kg DB", tempo:"4-0-1-0", rest_seconds:45, ui_tips:"Curl up (help with the other hand if needed), lower over 4 seconds. Add weight when 15 is easy and ≤ 3/10.", video:"https://www.youtube.com/results?search_query=eccentric+wrist+flexion+exercise+golfers+elbow" },
+      { name:"Forearm Rotations (hammer)", superset_id:null, sets:3, reps:"10 each way", target_weight:"Hammer or DB held at one end", tempo:"Controlled", rest_seconds:30, ui_tips:"Elbow at 90° against your side, slowly rotate palm-down ↔ palm-up. Hold the handle closer to the head to make it easier.", video:"https://www.youtube.com/results?search_query=hammer+pronation+supination+exercise" },
+      { name:"Gentle Flexor Stretch", superset_id:null, sets:2, reps:"30 s", target_weight:"No weight", tempo:"N/A", rest_seconds:15, ui_tips:"Arm straight in front, palm out, gently pull the fingers back with the other hand. Mild stretch only — never into pain.", video:"https://www.youtube.com/results?search_query=wrist+flexor+stretch+golfers+elbow" }
     ],
-    rehab_when: "After every upper-body session (Tue, Thu, Sat, Sun) — 5 minutes. Keep everything ≤ 3/10. Keep doing it 2× a week for 2 weeks after exit: pain fades before the tendon is fully strong again.",
+    swaps: {
+      // --- Tuesday: Arms A
+      "Incline DB Curls": { status:"limit", weights:{1:"10–12kg DBs",2:"12kg DBs",3:"12–13kg DBs",4:"14kg DBs if ≤ 1/10"}, reps:"10–12 (no drop set)", tip:"The stretch position loads the elbow the most — no drop sets until exit. Above 3/10 → finish the sets with cable curls.", note:"Weight capped, no drop set" },
+      "Overhead Cable Triceps Ext. (Rope)": { status:"limit", reps:"12–15 (no drop set)", tip:"Was fine at < 2/10 — keep it there. Stop just short of the deepest stretch if the inner elbow pulls.", note:"Moderate, no drop set" },
+      "Bayesian Cable Curl": { byWeek:{
+        1:{ status:"swap", note:"Bayesian is back in week 3", ex:{ name:"Cable Curl (arm at your side)", superset_id:"Superset B1", sets:3, reps:"10–15", target_weight:"Light–Moderate", tempo:"2-1-X-2", rest_seconds:0, ui_tips:"Elbows pinned to your sides, 2 s squeeze at the top. Less stretch on the tendon than the Bayesian.", video:"https://www.youtube.com/watch?v=d7friQusjF8" } },
+        3:{ status:"limit", weights:{3:"Light"}, reps:"12–15", tip:"Back in, but light: the arm-behind position stretches the inner elbow. Stop at 3/10.", note:"Back in — light" } } },
+      "Rope Pushdowns": { status:"ok", note:"Your safest triceps move — push these hard." },
+      "Boxing HIIT (heavy bag)": { byWeek:{
+        1:{ status:"swap", note:"Bag work returns in week 3", ex:{ name:"Bike or Rower Intervals", superset_id:null, target_metrics:"15–20 min | 30 s hard / 60 s easy", tempo:"N/A", heart_rate_target:"interval spikes", ui_tips:"Same conditioning as the bag without the elbow snap. On the rower keep the grip relaxed and pull with the back.", video:"https://www.youtube.com/results?search_query=stationary+bike+interval+workout" } },
+        3:{ status:"limit", note:"Straight punches only", ex:{ name:"Bike 10 min + Bag: Jab & Cross Only", superset_id:null, target_metrics:"10 min bike + 4 × 2 min bag (1 min rest)", tempo:"N/A", heart_rate_target:"moderate", ui_tips:"Wrapped wrists, 50–60% power, clean straight punches. No hooks or uppercuts, never swing at air — a missed punch snaps the elbow straight.", video:"https://www.youtube.com/results?search_query=jab+cross+heavy+bag+technique" } } } },
+      "Hanging Knee Raises": { status:"ok", note:"Felt fine. Ab slings or the captain's chair if the hang ever pulls." },
+      // --- Thursday: Push
+      "Flat Barbell Bench Press": { status:"limit", weights:{1:"Top ~75–80kg · back-off ~70kg",2:"Top ~80kg · back-off ~72kg",3:"Top ~82.5kg · back-off ~75kg",4:"Top ~85kg · back-off ~75kg"}, tip:"Normal grip, smooth lockout — don't slam it. You're building back from a month off, so the weights climb each week.", note:"Ramping back up" },
+      "Close-Grip Bench Press": { status:"swap", note:"Narrow grip stresses the inner elbow — back after exit", ex:{ name:"Machine Chest Press", superset_id:"Standalone", sets:3, reps:"10–12", target_weight:"Moderate", tempo:"2-0-X-0", rest_seconds:90, ui_tips:"Normal-width handles. The fixed path is easy on the elbow; your triceps still work hard.", video:"https://www.youtube.com/results?search_query=machine+chest+press+form" } },
+      "Single-Arm Cross-Body Cable Extension": { status:"ok", note:"Elbow-friendly — your Thursday triceps finisher." },
+      // --- Friday: Lower
+      "Barbell Squat (Wk A) / Trap-Bar Deadlift (Wk B)": { status:"limit", tip:"Straps on the trap-bar. Holding the squat bar was fine. Never grind a rep (back history).", note:"Straps" },
+      "Romanian Deadlift (Wk A) / Seated Leg Curl (Wk B)": { status:"limit", tip:"Straps on RDLs — grip is what loads the inner elbow.", note:"Straps" },
+      "Weighted Walking Lunges": { status:"limit", tip:"Straps, or goblet / Smith lunges if holding the dumbbells bothers the elbow.", note:"Straps" },
+      // --- Saturday: Pull
+      "Weighted Pull-ups (neutral or overhand)": { byWeek:{
+        1:{ status:"swap", note:"Pull-ups come back in 3 steps", ex:{ name:"Neutral-Grip Lat Pulldown (straps)", superset_id:"Standalone", sets:4, reps:"8–10", target_weight:"Moderate–Heavy", tempo:"3-1-X-1", rest_seconds:120, ui_tips:"Palms facing each other + straps = minimal load on the inner elbow. Drive the elbows down to your ribs.", video:"https://www.youtube.com/results?search_query=neutral+grip+lat+pulldown+form" } },
+        3:{ status:"swap", note:"Step 2 of 3", ex:{ name:"Assisted Neutral-Grip Pull-ups", superset_id:"Standalone", sets:4, reps:"6–8", target_weight:"Assist ~20–30kg", tempo:"3-1-X-1", rest_seconds:120, ui_tips:"Machine or band. Stop 2 reps before any pull at the inner elbow. Straps if the machine allows.", video:"https://www.youtube.com/results?search_query=assisted+pull+up+machine+neutral+grip" } },
+        4:{ status:"limit", note:"Step 3 of 3 — weighted only after exit", ex:{ name:"Bodyweight Neutral-Grip Pull-ups", superset_id:"Standalone", sets:4, reps:"3–6", target_weight:"Bodyweight", tempo:"3-1-X-1", rest_seconds:120, ui_tips:"Smooth reps, no kipping, no jerk out of the bottom. If reps run out, finish with pulldowns.", video:"https://www.youtube.com/results?search_query=neutral+grip+pull+up+form" } } } },
+      "Single-Arm Dumbbell Row": { status:"limit", tip:"Straps. Row toward the hip crease.", note:"Straps" },
+      "Seated Cable Row (Wide)": { status:"limit", tip:"Straps. Pull to the sternum.", note:"Straps" },
+      "Standing Curl (EZ-bar or DBs)": { status:"swap", note:"EZ-bar comes back after exit", ex:{ name:"Standing DB Curls", superset_id:"Superset 5A", sets:3, reps:"8–10", target_weight:"16–18kg DBs", tempo:"2-0-X-1", rest_seconds:0, ui_tips:"Dumbbells let the wrist rotate naturally — the fixed EZ angle twists the inner elbow. Strict, no swing.", video:"https://www.youtube.com/results?search_query=dumbbell+curl+proper+form" } },
+      "Cross-Body Hammer Curls": { status:"limit", weights:{1:"22–24kg DBs",2:"24kg DBs",3:"24–26kg DBs"}, tip:"Your best-tolerated curl right now. Hold the weight a week before adding.", note:"Hold, then +2 kg" },
+      // --- Sunday: Delts + Arms B
+      "EZ-Bar Skull Crushers": { byWeek:{
+        1:{ status:"swap", note:"Skull crushers hurt the inner elbow", ex:{ name:"Rope Pushdowns", superset_id:"Superset A", sets:3, reps:"10–15 (+ partials last set)", target_weight:"Moderate–Heavy", tempo:"2-0-X-1", rest_seconds:0, ui_tips:"Takes the skull crushers' place — same triceps work, no stretch on the inner elbow.", video:"https://www.youtube.com/watch?v=d-ySLTHUgQA" } },
+        4:{ status:"limit", note:"Week-4 test — only if the checklist is close", ex:{ name:"Pushdowns + 1 Light Skull Crusher Test Set", superset_id:"Superset A", sets:3, reps:"2 × 12 pushdowns, then 1 × 12 light skulls", target_weight:"Skulls ~half your usual", tempo:"3-1-X-0", rest_seconds:0, ui_tips:"Any pain above 2/10 on the test set → back to pushdowns for another week.", video:"https://www.youtube.com/watch?v=NIWKqcmpBug" } } } },
+      "Machine Preacher Curl": { status:"limit", weights:{1:"Light"}, reps:"12–15 (no bottom partials)", tip:"Light and slow, stop before the arm is fully straight at the bottom. Heavy preacher was one of the moves that hurt.", note:"Light, no lockout" },
+      "Reverse-Grip EZ Curl": { drop:true },
+      "DB Wrist Curls": { drop:true },
+      "Hanging Leg Raises": { status:"ok", note:"Same as knee raises — ab slings if the hang pulls." }
+    },
     exit: [
       "0/10 on incline curls 12–14 kg and on bodyweight pull-ups",
       "Morning stiffness ≤ 1 minute, 4–5 days in a row",
       "Pain-free resisted wrist curl + palm-down rotation (your own clinical test)",
-      "Then: back to the main program, weighted pull-ups, close-grip bench, skull crushers, full boxing (hooks last)"
+      "Then: back to the full program — weighted pull-ups, close-grip bench, skull crushers, full boxing (hooks last)"
     ],
     redflags: [
       "Not clearly better by ~17 Jan (week 8) → doctor + <strong>ultrasound</strong>",
@@ -392,25 +419,30 @@ const APP_DATA = {
 
   <!-- ===== ELBOW TAB ===== -->
   <section id="section-elbow" class="hidden">
-    <h2 class="text-lg font-bold text-white mb-1">🩹 Elbow Mode</h2>
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+      <h2 class="text-lg font-bold text-white">🩹 Elbow Mode</h2>
+      <span id="elbow-daycount" class="text-[11px] font-bold px-3 py-1 rounded-full bg-rose/15 text-rose border border-rose/30"></span>
+    </div>
     <p class="text-xs text-gray-500 mb-4" id="elbow-sub"></p>
     <div class="rounded-xl bg-dark-800 border border-rose/25 p-3.5 mb-5 text-[12px] text-gray-300 leading-relaxed" id="elbow-status"></div>
 
-    <h3 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">The rules</h3>
-    <ul class="rounded-xl bg-dark-700 p-4 mb-6 space-y-1.5 text-[12px] text-gray-300" id="elbow-rules"></ul>
+    <h3 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">The 6 rules</h3>
+    <div class="grid grid-cols-2 lg:grid-cols-3 gap-2 mb-7" id="elbow-rules"></div>
 
-    <h3 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Your week in elbow mode</h3>
-    <p class="text-[11px] text-gray-500 mb-3">Every exercise of the program, checked: <span class="text-teal font-semibold">✓ as planned</span> · <span class="text-amber font-semibold">⚠ limit</span> · <span class="text-rose font-semibold">🔁 swap</span></p>
-    <div class="grid gap-4 mb-7" id="elbow-sessions"></div>
+    <div class="flex items-center gap-2 mb-3 flex-wrap">
+      <span class="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Week</span>
+      <div class="no-scrollbar flex bg-dark-700 rounded-full p-1 border border-white/5 overflow-x-auto max-w-full" id="elbow-week-pills"></div>
+    </div>
+    <div class="rounded-xl bg-accent/10 border border-accent/20 px-3.5 py-2.5 mb-5" id="elbow-week-focus"></div>
 
-    <h3 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">4-week return plan</h3>
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-7" id="elbow-weeks"></div>
+    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+      <h2 class="text-xs font-bold text-gray-500 uppercase tracking-widest">Your week in elbow mode</h2>
+      <p class="text-[10px] text-gray-500"><span class="text-teal font-semibold">✓ as planned</span> · <span class="text-amber font-semibold">⚠ limit</span> · <span class="text-rose font-semibold">🔁 swap</span></p>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 mb-6" id="elbow-calendar"></div>
+    <div id="elbow-detail" class="hidden slide-down mb-7"></div>
 
-    <h3 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">After your session — rehab block (5 min)</h3>
-    <p class="text-[11px] text-gray-500 mb-3" id="elbow-rehab-when"></p>
-    <div class="grid sm:grid-cols-2 gap-3 mb-7" id="elbow-rehab"></div>
-
-    <div class="grid sm:grid-cols-2 gap-4">
+    <div class="grid sm:grid-cols-2 gap-4 mt-6">
       <div class="card-glow rounded-2xl bg-dark-700 p-5">
         <h3 class="text-sm font-bold text-teal mb-2">✅ Exit checklist</h3>
         <ul class="space-y-1.5 text-[12px] text-gray-300" id="elbow-exit"></ul>
@@ -625,15 +657,23 @@ function renderExerciseCard(ex) {
        </div>`
     : (ex.tempo === 'Controlled' ? `<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-dark-500 text-gray-400 ml-2">Controlled</span>` : '');
 
+  // Elbow-mode extras (only set by the Elbow tab)
+  const st = ex._status && typeof elbowStatusStyle !== 'undefined' ? elbowStatusStyle[ex._status] : null;
+  const statusPill = st ? `<span class="text-[9px] font-bold px-2 py-0.5 rounded-full ${st.pill}">${st.label}</span>` : '';
+  const elbowLine = ex._replaces
+    ? `<p class="text-[10px] text-rose mt-1.5">↺ Replaces <span class="line-through text-gray-500">${ex._replaces}</span>${ex._note ? ' — ' + ex._note : ''}</p>`
+    : (ex._note ? `<p class="text-[10px] text-amber mt-1.5">🩹 ${ex._note}</p>` : '');
+
   return `
     <div class="rounded-xl bg-dark-800 p-3.5 ${stripe} hover:bg-dark-600 transition-colors">
       <div class="flex items-center flex-wrap gap-2">
         <h4 class="text-sm font-semibold text-white">${ex.name}</h4>
         ${ex.video ? `<a href="${ex.video}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-900/40 text-red-400 hover:bg-red-800/60 hover:text-red-300 transition-colors no-underline" title="Watch form tutorial">▶ Form</a>` : ''}
-        ${badge}${tempoHtml}
+        ${badge}${tempoHtml}${statusPill}
       </div>
       ${metrics}
       <p class="text-[11px] text-gray-500 mt-2 leading-relaxed italic">💡 ${ex.ui_tips}</p>
+      ${elbowLine}
     </div>`;
 }
 
@@ -857,65 +897,165 @@ function renderPrinciples() {
 }
 
 // ====== ELBOW MODE ======
+let elbowWeek = null;
+let elbowDay = null;
+const DAY_MS = 864e5;
+const elbowStatusStyle = {
+  ok:     { pill:'bg-teal/15 text-teal',        label:'✓ OK' },
+  limit:  { pill:'bg-amber-900/40 text-amber',  label:'⚠ Limit' },
+  swap:   { pill:'bg-rose/15 text-rose',        label:'🔁 Swap' },
+  warmup: { pill:'bg-amber-900/40 text-amber',  label:'🔥 Warm-up' },
+  rehab:  { pill:'bg-teal/15 text-teal',        label:'🩹 Rehab' }
+};
+
+function dateOnly(s) { return new Date(s + 'T00:00:00'); }
+function elbowCurrentWeek() {
+  const d = Math.floor((Date.now() - dateOnly(APP_DATA.elbow.start)) / DAY_MS);
+  return Math.min(4, Math.max(1, Math.floor(d / 7) + 1));
+}
+function pickWeek(obj, w) {
+  let best = null;
+  Object.keys(obj).map(Number).sort((a, b) => a - b).forEach(k => { if (k <= w) best = obj[k]; });
+  return best;
+}
+function elbowRule(name, w) {
+  const r = APP_DATA.elbow.swaps[name];
+  if (!r) return { status:'ok' };
+  return r.byWeek ? (pickWeek(r.byWeek, w) || { status:'ok' }) : r;
+}
+function elbowExercise(orig, w) {
+  const r = elbowRule(orig.name, w);
+  if (r.drop) return null;
+  let ex;
+  if (r.ex) {
+    ex = { ...r.ex };
+    if (r.status === 'swap' && r.ex.name !== orig.name) ex._replaces = orig.name;
+  } else {
+    ex = { ...orig };
+    if (r.weights) ex.target_weight = pickWeek(r.weights, w) || ex.target_weight;
+    if (r.reps) ex.reps = r.reps;
+    if (r.tip) ex.ui_tips = r.tip;
+  }
+  ex._status = r.status || 'ok';
+  ex._note = r.note || '';
+  return ex;
+}
+function elbowSession(dayObj, w) {
+  if (!dayObj.workout) return null;
+  const wo = APP_DATA.workouts[dayObj.workout];
+  const list = wo.exercises.map(x => elbowExercise(x, w)).filter(Boolean);
+  const upper = dayObj.workout !== 'lower';
+  return { wo, upper, list: upper ? [{ ...APP_DATA.elbow.warmup, _status:'warmup' }, ...list] : list };
+}
+
+function setElbowWeek(w) { elbowWeek = w; renderElbowWeek(); renderElbowCalendar(); renderElbowDetail(); }
+function selectElbowDay(day) { elbowDay = elbowDay === day ? null : day; renderElbowCalendar(); renderElbowDetail(); }
+
 function renderElbow() {
   const e = APP_DATA.elbow;
-  document.getElementById('elbow-sub').innerHTML = `Since the fall on <span class="text-white font-semibold">${e.since}</span> · Window: <span class="text-rose font-semibold">${e.window}</span>`;
+  if (elbowWeek === null) elbowWeek = elbowCurrentWeek();
+  if (elbowDay === null) elbowDay = ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'][new Date().getDay()];
+  const days = Math.floor((Date.now() - dateOnly(e.since)) / DAY_MS);
+  document.getElementById('elbow-daycount').textContent = `Day ${days} since the fall`;
+  const fmt = s => dateOnly(s).toLocaleDateString('en-GB', { day:'numeric', month:'short' });
+  document.getElementById('elbow-sub').innerHTML = `Fall on <span class="text-white font-semibold">${fmt(e.since)} 2026</span> · Elbow mode <span class="text-rose font-semibold">${fmt(e.start)} → ~${fmt(e.end)}</span> (or until the exit checklist passes)`;
   document.getElementById('elbow-status').innerHTML = `<strong class="text-rose">Where you are:</strong> ${e.status}`;
+  document.getElementById('elbow-rules').innerHTML = e.rules.map(r => `
+    <div class="rounded-xl bg-dark-700 p-3 border border-white/5">
+      <p class="text-[12px] font-semibold text-white leading-tight">${r.icon} ${r.title}</p>
+      <p class="text-[11px] text-gray-400 mt-1 leading-snug">${r.text}</p>
+    </div>`).join('');
   const li = (t, dot) => `<li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full ${dot} shrink-0"></span><span>${t}</span></li>`;
-  document.getElementById('elbow-rules').innerHTML = e.rules.map(r => li(r, 'bg-rose')).join('');
-
-  const st = {
-    ok:    { label:'✓', cls:'text-teal', stripe:'border-l-teal' },
-    limit: { label:'⚠', cls:'text-amber', stripe:'border-l-amber' },
-    swap:  { label:'🔁', cls:'text-rose', stripe:'border-l-rose' }
-  };
-  const sessions = APP_DATA.schedule.filter(d => d.workout);
-  document.getElementById('elbow-sessions').innerHTML = sessions.map(d => {
-    const w = APP_DATA.workouts[d.workout];
-    const rows = w.exercises.map(ex => {
-      const s = e.swaps[ex.name] || { status:'ok', note:'' };
-      const c = st[s.status];
-      const plan = ex.sets ? (/top/i.test(ex.reps) ? ex.reps : `${ex.sets} × ${ex.reps}`) : (ex.target_metrics || '');
-      const main = s.status === 'swap'
-        ? `<span class="line-through text-gray-600">${ex.name}</span> <span class="text-rose">→</span> <span class="text-white font-semibold">${s.to}</span>`
-        : `<span class="text-white font-semibold">${ex.name}</span> <span class="text-gray-500">· ${plan}</span>${s.to ? ` <span class="text-amber">— ${s.to}</span>` : ''}`;
-      return `
-        <div class="rounded-lg bg-dark-800 px-3 py-2 border-l-[3px] ${c.stripe}">
-          <p class="text-[12px] leading-snug"><span class="${c.cls} font-bold mr-1">${c.label}</span>${main}</p>
-          ${s.note ? `<p class="text-[10px] text-gray-500 mt-0.5 leading-snug">${s.note}</p>` : ''}
-        </div>`;
-    }).join('');
-    const upper = d.workout !== 'lower';
-    return `
-      <div class="card-glow rounded-2xl bg-dark-700 p-4">
-        <div class="flex flex-wrap items-baseline gap-2 mb-2">
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-accent/20 text-accent-light uppercase">${d.day.slice(0,3)}</span>
-          <h4 class="text-sm font-bold text-white">${w.session_type}</h4>
-        </div>
-        <div class="space-y-1.5">${rows}</div>
-        ${upper ? `<p class="text-[11px] text-teal font-semibold mt-2.5">＋ Finish with the 5-min rehab block ↓</p>` : ''}
-      </div>`;
-  }).join('');
-
-  document.getElementById('elbow-weeks').innerHTML = e.weeks.map(wk => `
-    <div class="card-glow rounded-xl bg-dark-700 p-4">
-      <p class="text-[10px] font-bold text-rose uppercase tracking-wider">${wk.label}</p>
-      <p class="text-[11px] text-gray-500 mb-2">${wk.dates}</p>
-      <ul class="space-y-1 text-[11px] text-gray-300">${wk.focus.map(f => li(f, 'bg-accent')).join('')}</ul>
-    </div>`).join('');
-
-  document.getElementById('elbow-rehab-when').innerHTML = e.rehab_when;
-  document.getElementById('elbow-rehab').innerHTML = e.rehab.map((r, i) => `
-    <div class="rounded-xl bg-dark-800 p-3.5 standalone-stripe">
-      <div class="flex items-center flex-wrap gap-2">
-        <h4 class="text-sm font-semibold text-white">${i+1}. ${r.name}</h4>
-        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal/15 text-teal">${r.dose}</span>
-      </div>
-      <p class="text-[11px] text-gray-400 mt-1.5 leading-relaxed">${r.how}</p>
-    </div>`).join('');
-
   document.getElementById('elbow-exit').innerHTML = e.exit.map(x => li(x, 'bg-teal')).join('');
   document.getElementById('elbow-flags').innerHTML = e.redflags.map(x => li(x, 'bg-rose')).join('');
+  renderElbowWeek();
+  renderElbowCalendar();
+  renderElbowDetail();
+}
+
+function renderElbowWeek() {
+  const e = APP_DATA.elbow;
+  const now = elbowCurrentWeek();
+  document.getElementById('elbow-week-pills').innerHTML = e.weeks.map((wk, i) => {
+    const n = i + 1, on = n === elbowWeek;
+    return `<button onclick="setElbowWeek(${n})" class="prog-btn ${on ? 'active-prog' : 'text-gray-400'} text-[11px] font-semibold px-3.5 py-1.5 rounded-full whitespace-nowrap">${wk.label}${n === now ? ' · now' : ''}</button>`;
+  }).join('');
+  const wk = e.weeks[elbowWeek - 1];
+  document.getElementById('elbow-week-focus').innerHTML = `
+    <p class="text-[11px] font-bold text-accent-light mb-1">${wk.label} · ${wk.dates}</p>
+    <div class="flex flex-wrap gap-1.5">${wk.focus.map(f => `<span class="text-[11px] text-gray-200 bg-dark-700 border border-white/5 rounded-full px-2.5 py-1">${f}</span>`).join('')}</div>`;
+}
+
+function renderElbowCalendar() {
+  const grid = document.getElementById('elbow-calendar');
+  const colors = {
+    Rest:    { bg:'bg-gray-800/50', border:'border-gray-700/50', badge:'bg-gray-700 text-gray-400', dot:'bg-gray-500' },
+    Workout: { bg:'bg-rose/5', border:'border-rose/20', badge:'bg-rose/15 text-rose', dot:'bg-rose' }
+  };
+  grid.innerHTML = '';
+  APP_DATA.schedule.forEach(d => {
+    const key = d.day.toLowerCase();
+    const sess = elbowSession(d, elbowWeek);
+    const c = colors[sess ? 'Workout' : 'Rest'];
+    let counts = '';
+    if (sess) {
+      const n = s => sess.list.filter(x => x._status === s).length;
+      counts = `<p class="text-[10px] mt-1.5"><span class="text-rose font-semibold">🔁 ${n('swap')}</span> <span class="text-amber font-semibold ml-1">⚠ ${n('limit')}</span> <span class="text-teal font-semibold ml-1">✓ ${n('ok')}</span></p>`;
+    }
+    const el = document.createElement('div');
+    el.className = `day-card rounded-xl p-3 border ${c.bg} ${c.border} ${elbowDay === key ? 'ring-2 ring-rose' : ''}`;
+    el.onclick = () => selectElbowDay(key);
+    el.innerHTML = `
+      <div class="flex items-center gap-1.5 mb-2">
+        <div class="w-2 h-2 rounded-full ${c.dot}"></div>
+        <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">${d.day.slice(0,3)}</span>
+      </div>
+      <span class="inline-block text-[9px] font-bold px-2 py-0.5 rounded-full ${c.badge} mb-1.5">${sess ? 'Elbow-safe' : 'Rest'}</span>
+      <p class="text-[11px] font-semibold text-white leading-tight">${sess ? sess.wo.session_type : 'Rest + optional holds'}</p>
+      ${counts}`;
+    grid.appendChild(el);
+  });
+}
+
+function renderElbowDetail() {
+  const panel = document.getElementById('elbow-detail');
+  if (!elbowDay) { panel.classList.add('hidden'); return; }
+  const e = APP_DATA.elbow;
+  const d = APP_DATA.schedule.find(s => s.day.toLowerCase() === elbowDay);
+  const sess = elbowSession(d, elbowWeek);
+  const tip = e.day_tips[elbowDay] || '';
+  const tipBox = `<div class="rounded-lg bg-rose/10 border border-rose/25 px-3 py-2 mb-3 text-[11px] text-gray-200 leading-snug">🩹 <strong class="text-rose">Elbow tip:</strong> ${tip}</div>`;
+  const rehabCards = list => list.map(x => renderExerciseCard({ ...x, _status:'rehab' })).join('');
+  panel.classList.remove('hidden');
+  if (!sess) {
+    panel.innerHTML = `
+      <div class="card-glow rounded-2xl bg-dark-700 p-5">
+        <h3 class="text-base font-bold text-white mb-1">${d.day} — Rest</h3>
+        <p class="text-xs text-gray-500 mb-3">${e.weeks[elbowWeek - 1].label} · recovery day</p>
+        ${tipBox}
+        <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-2">Optional — only if stiff</p>
+        <div class="space-y-2">${rehabCards([e.rehab[0]])}</div>
+      </div>`;
+    return;
+  }
+  panel.innerHTML = `
+    <div class="card-glow rounded-2xl bg-dark-700 p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h3 class="text-base font-bold text-white">${sess.wo.session_type}</h3>
+          <p class="text-xs text-gray-500 mt-0.5">${d.day} · Elbow mode · ${e.weeks[elbowWeek - 1].label} (${e.weeks[elbowWeek - 1].dates})</p>
+        </div>
+        <span class="text-[10px] font-bold px-3 py-1.5 rounded-full bg-rose/15 text-rose border border-rose/30">Log these in Hevy</span>
+      </div>
+      ${tipBox}
+      <div class="space-y-2">${sess.list.map(x => renderExerciseCard(x)).join('')}</div>
+      ${sess.upper ? `
+        <div class="mt-5 pt-4 border-t border-white/5">
+          <h4 class="text-sm font-bold text-teal">After your session — rehab block (5 min)</h4>
+          <p class="text-[11px] text-gray-500 mt-0.5 mb-3">${e.rehab_when}</p>
+          <div class="space-y-2">${rehabCards(e.rehab)}</div>
+        </div>` : ''}
+    </div>`;
 }
 
 // ====== INIT ======
