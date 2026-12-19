@@ -27,6 +27,8 @@ body { background: #0a0a0f; }
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: #12121a; }
 ::-webkit-scrollbar-thumb { background: #4f46e5; border-radius: 3px; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
 
 .card-glow { box-shadow: 0 0 0 1px rgba(99,102,241,0.1), 0 4px 24px rgba(0,0,0,0.4); }
 .card-glow:hover { box-shadow: 0 0 0 1px rgba(99,102,241,0.3), 0 8px 32px rgba(99,102,241,0.1); }
@@ -338,7 +340,7 @@ const APP_DATA = {
         <p class="text-[10px] text-gray-500 font-medium">v2.0 (Dec 2026) — 190cm · 36 · lean bulk</p>
       </div>
     </div>
-    <div class="flex gap-1 overflow-x-auto max-w-full">
+    <div class="no-scrollbar flex gap-1 overflow-x-auto max-w-full">
       <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn active text-xs font-semibold px-3 sm:px-4 py-2 rounded-full whitespace-nowrap">📅 Program</button>
       <button onclick="switchTab('elbow')" id="tab-elbow" class="tab-btn text-xs font-semibold px-3 sm:px-4 py-2 rounded-full whitespace-nowrap text-gray-400 hover:text-white">🩹 Elbow</button>
       <button onclick="switchTab('park')" id="tab-park" class="tab-btn text-xs font-semibold px-3 sm:px-4 py-2 rounded-full whitespace-nowrap text-gray-400 hover:text-white">🌳 Park</button>
@@ -873,7 +875,7 @@ function renderElbow() {
     const rows = w.exercises.map(ex => {
       const s = e.swaps[ex.name] || { status:'ok', note:'' };
       const c = st[s.status];
-      const plan = ex.sets ? `${ex.sets} × ${ex.reps}` : (ex.target_metrics || '');
+      const plan = ex.sets ? (/top/i.test(ex.reps) ? ex.reps : `${ex.sets} × ${ex.reps}`) : (ex.target_metrics || '');
       const main = s.status === 'swap'
         ? `<span class="line-through text-gray-600">${ex.name}</span> <span class="text-rose">→</span> <span class="text-white font-semibold">${s.to}</span>`
         : `<span class="text-white font-semibold">${ex.name}</span> <span class="text-gray-500">· ${plan}</span>${s.to ? ` <span class="text-amber">— ${s.to}</span>` : ''}`;
